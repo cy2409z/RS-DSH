@@ -12,8 +12,9 @@
 - 服务器侧标识改为 `rs-dsh-<port>`：systemd 用户单元、`~/.dsh/*.log`、`*.pid`、`*.env` 与进程标记
 - 服务器端插件仍是沿用上游的 `dsh-desktop-link`（占位），「只链接」模式不加载它
 - 许可证保持 MIT：保留 yybai25 的版权行，追加本项目修改的版权行
+- 文档：README 补齐两种连接方式（托管 / 只链接）、两种登录方式与只链接令牌的获取；NOTICE 补充第三方组件与商标说明
 
 ### 升级注意
 
 - 此版本与旧名（DSH SSH Desktop / `dsh-ssh-desktop`）不共享数据目录和安装身份，请先卸载旧版本再安装
-- 若服务器上还跑着旧版本启动的 harness，先「停止远端」，或手动清理 `~/.dsh/dsh-ssh-desktop-*` 与对应的 systemd 用户单元
+- 若服务器上还跑着旧版本启动的 harness：新版按 `rs-dsh-<port>` 找进程，认不出旧标记。先试「停止远端」（它会在单元/pid 之外用 `fuser`/`lsof` 按端口兜底）；服务器上没有这两个工具时，手动清理 `~/.dsh/dsh-ssh-desktop-*` 与对应的 systemd 用户单元

@@ -1,15 +1,71 @@
-RS-DSH
+RS-DSH — notices
+================
+
 Copyright (c) 2026 yybai25 — original DSH SSH Desktop, MIT (see LICENSE).
 Copyright (c) 2026 cy2409z — changes in RS-DSH.
 
-This is an unofficial, community-made tool. It is not affiliated with or
-endorsed by DeepSeek.
-
-The whale logo in packages/desktop/assets (icon-base.png and every icon made
-from it) and the DeepSeek name belong to DeepSeek. They are used only to
-identify the software this app connects to, and are not covered by the MIT
-License.
-
 本项目为社区开发的非官方工具，与 DeepSeek 无隶属或背书关系。
-packages/desktop/assets 中的鲸鱼标志（icon-base.png 及由它生成的各种尺寸图标）与
-「DeepSeek」名称归 DeepSeek 所有，仅用于标明本应用所连接的软件，不在 MIT 许可范围内。
+
+
+1. Upstream / 上游
+------------------
+
+RS-DSH is a fork of DSH SSH Desktop:
+
+    https://github.com/yybai25/dsh-ssh-desktop     (MIT, Copyright (c) 2026 yybai25)
+
+The Windows desktop shell, the SSH tunnel, the remote launch/stop logic and the
+server-side plugin `dsh-desktop-link` come from that project. RS-DSH renames the
+product, repository and Windows identity, adds the link-only ("只链接") connection
+mode and password login, and continues maintenance.
+
+The full MIT text covering both the original work and these changes is in
+LICENSE. Nothing in this file narrows it.
+
+
+2. Trademarks and branding / 商标与标识
+---------------------------------------
+
+The whale logo in `packages/desktop/assets` (`icon-base.png` and every icon
+generated from it) and the "DeepSeek" name belong to DeepSeek. They are used
+only to identify the software this application connects to, and are **not**
+covered by the MIT License — remove or replace them if the rights holder asks.
+
+This repository does not contain DeepSeek Harness source code: it talks to a DSH
+over ssh and through its public plugin interface.
+
+「DeepSeek」名称与 `packages/desktop/assets` 中的鲸鱼标志（`icon-base.png` 及由它
+生成的各种尺寸图标）归 DeepSeek 所有，仅用于标明本应用所连接的软件，**不在** MIT
+许可范围内；如权利人有异议，请提 issue，我们会替换。
+
+本仓库不包含 DeepSeek Harness 的源代码，只通过 ssh 与其公开的插件接口交互。
+
+
+3. Third-party components / 第三方组件
+--------------------------------------
+
+The installer bundles third-party software; each component keeps its own license.
+
+| 组件 | 用途 | 许可证 |
+|---|---|---|
+| Electron 44 (Chromium, Node.js) | 桌面运行时 | MIT；Chromium 及其第三方组件为 BSD-3-Clause 等，完整文本随安装包分发（`LICENSE.electron.txt`、`LICENSES.chromium.html`） |
+| ssh2 (1.17.0) | 用户名 + 密码登录与端口转发 | MIT，Copyright Brian White |
+| Windows OpenSSH 客户端 | 系统 ssh 登录与 `-L` 转发 | 随 Windows 分发，本仓库不包含它 |
+
+Build-time only (not distributed in the installer): pnpm, electron-builder and
+their transitive dependencies.
+
+`packages/server-plugin` (`dsh-desktop-link`) has no runtime dependencies: its
+browser half is plain JavaScript with no imports beyond the DSH module loader.
+
+随安装包分发的 Electron / Chromium、ssh2 等组件按其自身许可证分发，完整文本随安装包
+附带（`LICENSE.electron.txt`、`LICENSES.chromium.html`）。`packages/server-plugin`
+没有运行时依赖。
+
+
+4. Reporting a licensing problem / 许可问题
+-------------------------------------------
+
+If you believe this repository uses material it should not, please open an issue:
+
+    https://github.com/cy2409z/RS-DSH/issues
