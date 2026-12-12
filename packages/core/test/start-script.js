@@ -87,8 +87,8 @@ await check('the secret read-back finds the harness like the stop does, and prin
   const answer = (stdout) => ({ exec: async (command) => { commands.push(command); return { code: 0, stdout, stderr: '' } } })
   assert.equal(await readLinkSecret(answer(`LINKSECRET=${SECRET}\n`), config), SECRET)
   const [script] = commands
-  assert.match(script, /systemctl --user show -p MainPID --value 'dsh-ssh-desktop-3080'/)
-  assert.match(script, /dsh-ssh-desktop-3080\.pid/)
+  assert.match(script, /systemctl --user show -p MainPID --value 'rs-dsh-3080'/)
+  assert.match(script, /rs-dsh-3080\.pid/)
   assert.match(script, /\/proc\/\$p\/environ/)
   assert.ok(script.includes(`s/^${LINK_SECRET_ENV}=//p`))
   assert.equal((script.match(/'/g) ?? []).length % 2, 0, 'balanced quotes')
@@ -155,7 +155,7 @@ if (shell === undefined) {
       assert.equal(run.status, 0, `start script failed: ${run.stderr}`)
       assert.match(run.stdout, /^STARTED=(nohup|setsid|systemd-run)$/m)
 
-      const logFile = join(home, '.dsh', 'dsh-ssh-desktop-3999.log')
+      const logFile = join(home, '.dsh', 'rs-dsh-3999.log')
       const deadline = Date.now() + 10_000
       let log = ''
       while (Date.now() < deadline) {
@@ -168,8 +168,8 @@ if (shell === undefined) {
       // `#!/usr/bin/env node` must find the node beside dsh, not the system's.
       // (Compared as a prefix: on Windows the directory itself holds a drive colon.)
       assert.ok(log.includes(`\nFULLPATH=${posix(home)}:`), `dsh's directory is not first on PATH; log:\n${log}`)
-      assert.equal(existsSync(join(home, '.dsh', 'dsh-ssh-desktop-3999.env')), false, 'the one-shot env file must be deleted')
-      assert.equal(existsSync(join(home, '.dsh', 'dsh-ssh-desktop-3999.pid')), true)
+      assert.equal(existsSync(join(home, '.dsh', 'rs-dsh-3999.env')), false, 'the one-shot env file must be deleted')
+      assert.equal(existsSync(join(home, '.dsh', 'rs-dsh-3999.pid')), true)
     } finally {
       rmSync(home, { recursive: true, force: true })
     }

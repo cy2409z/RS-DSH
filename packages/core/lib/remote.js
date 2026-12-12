@@ -24,7 +24,7 @@
  * recovered by re-reading the log, and a restart is needed only when the log
  * has no URL (a harness started some other way).
  *
- * @module @dsh-ssh/core/remote
+ * @module @rs-dsh/core/remote
  */
 
 // NOTE: this module talks to a *transport*, never to ssh directly. A transport
@@ -38,7 +38,7 @@ const PROBE_TIMEOUT_MS = 15_000
 const LOG_POLL_INTERVAL_MS = 500
 
 /** Prefix of every remote file and unit this package owns. */
-const REMOTE_NAME = 'dsh-ssh-desktop'
+const REMOTE_NAME = 'rs-dsh'
 
 /** The environment variable the server plugin reads its secret from. */
 export const LINK_SECRET_ENV = 'DSH_DESKTOP_LINK_SECRET'
@@ -499,7 +499,7 @@ export function startCommand(config, dshPath, options = {}) {
   ]
   const command = argv.map(shq).join(' ')
 
-  const label = `dsh via dsh-ssh-desktop (profile ${config.remoteProfile}, port ${String(config.remotePort)})`
+  const label = `dsh via RS-DSH (profile ${config.remoteProfile}, port ${String(config.remotePort)})`
 
   const secretLines = secret === undefined
     ? []
@@ -507,7 +507,7 @@ export function startCommand(config, dshPath, options = {}) {
         'RD_SECRET=""',
         'IFS= read -r RD_SECRET || true',
         'case "$RD_SECRET" in',
-        `  ''|*[!0-9a-f]*) echo "dsh-ssh-desktop: no usable link secret on stdin" >&2; exit 4 ;;`,
+        `  ''|*[!0-9a-f]*) echo "rs-dsh: no usable link secret on stdin" >&2; exit 4 ;;`,
         'esac',
         // Subshell, so the restrictive umask applies to this file only and not to
         // the harness, whose own files must keep the user's normal permissions.
@@ -519,7 +519,7 @@ export function startCommand(config, dshPath, options = {}) {
     'set -u',
     'mkdir -p "$HOME/.dsh"',
     `: > ${log}`,
-    `cd ${workspace} || { echo "dsh-ssh-desktop: workspace directory does not exist" >&2; exit 3; }`,
+    `cd ${workspace} || { echo "rs-dsh: workspace directory does not exist" >&2; exit 3; }`,
     `RD_UNIT=${shq(unit)}`,
     `RD_LOG=${log}`,
     `RD_ENV=${env}`,

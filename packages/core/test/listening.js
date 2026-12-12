@@ -94,7 +94,7 @@ await check('the stop script\'s pgrep pattern cannot match the stop script itsel
   assert.ok(quoted !== null, 'expected a single-quoted pgrep pattern')
   const pattern = new RegExp(quoted[1])
   assert.equal(pattern.test(sent), false, `pattern ${quoted[1]} matches the script that contains it`)
-  assert.equal(pattern.test('env DSH_SSH_DESKTOP_MARKER=dsh-ssh-desktop:3181 BROWSER=/bin/true dsh'), true)
+  assert.equal(pattern.test('env DSH_SSH_DESKTOP_MARKER=rs-dsh:3181 BROWSER=/bin/true dsh'), true)
 })
 
 await check('a stop script that never reports back is an unknown outcome, not "nothing running"', async () => {
