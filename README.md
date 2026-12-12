@@ -95,6 +95,8 @@ pnpm --filter rs-dsh run icon                   # 重新生成图标（assets/�
 
 开发时运行 `start-desktop.cmd`；第一次使用前先运行 `setup-electron-runtime.cmd`，原因见脚本里的说明。
 
+`pnpm install` 之后如果 `packages/desktop/node_modules/electron/dist` 是空的（Electron 的二进制没跟着落地），运行一次 `pnpm rebuild electron` 补齐。
+
 ## 来源与许可
 
 本项目 fork 自 [yybai25/dsh-ssh-desktop](https://github.com/yybai25/dsh-ssh-desktop)（MIT）：

@@ -31,9 +31,18 @@ try {
   electronPath = require('electron')
 } catch { /* not installed */ }
 if (typeof electronPath !== 'string' || !existsSync(electronPath)) {
-  console.log('skip smoke test (the Electron binary is not installed)')
+  console.log(`skip smoke test (no Electron binary at ${String(electronPath)})`)
   process.exit(0)
 }
+
+/**
+ * Electron started from inside another Electron-based process — an IDE, this
+ * very app, an agent harness — inherits `ELECTRON_RUN_AS_NODE=1` and would run
+ * as plain Node: `--version` prints Node's version, and the app never opens a
+ * window. Every child below is started without it.
+ */
+const childEnv = { ...process.env }
+delete childEnv.ELECTRON_RUN_AS_NODE
 
 /**
  * Chromium's own sandbox cannot start when Electron runs at Low integrity —
@@ -43,7 +52,7 @@ if (typeof electronPath !== 'string' || !existsSync(electronPath)) {
  * renderer-sandbox setting is not exercised in that case.
  */
 const extraArgs = await new Promise((resolve) => {
-  const probe = spawn(electronPath, ['--version'], { stdio: 'ignore' })
+  const probe = spawn(electronPath, ['--version'], { stdio: 'ignore', env: childEnv })
   probe.on('error', () => resolve([]))
   probe.on('close', (code) => resolve(code === 0 ? [] : ['--no-sandbox']))
 })
@@ -89,11 +98,9 @@ createStore({ dir: userData }).save([
  */
 function launch() {
   return new Promise((resolve) => {
-    const env = { ...process.env }
-    delete env.ELECTRON_RUN_AS_NODE
     const child = spawn(electronPath, [...extraArgs, appDir], {
       env: {
-        ...env,
+        ...childEnv,
         DSH_SSH_DESKTOP_SMOKE: '1',
         DSH_SSH_DESKTOP_USER_DATA: userData,
         DSH_SSH_DESKTOP_TEST_TRANSPORT: join(here, 'fixtures', 'fake-dsh.js'),
