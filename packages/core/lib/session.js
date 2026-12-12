@@ -15,7 +15,7 @@
  * Every phase transition is recorded in the log ring, so the UI can show the
  * whole story without a terminal.
  *
- * @module @dsh-ssh/core/session
+ * @module @rs-dsh/core/session
  */
 
 import { randomBytes } from 'node:crypto'

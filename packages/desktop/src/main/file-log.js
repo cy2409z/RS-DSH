@@ -3,20 +3,20 @@
  * timestamped and tagged with the connection it concerns.
  *
  * Every connection's diagnostic lines are mirrored here as they are recorded
- * (already redacted by @dsh-ssh/core's LogRing, so no token or link secret
+ * (already redacted by @rs-dsh/core's LogRing, so no token or link secret
  * reaches the file), plus the app's own start, exit and warnings. The in-app
  * log only holds the current run; this file survives it, for a bug report.
  *
  * Bounded: past 1 MB the file rotates to `main.old.log`, so at most two files
  * of about 1 MB each are kept.
  *
- * @module dsh-ssh-desktop/file-log
+ * @module rs-dsh/file-log
  */
 
 import { appendFileSync, existsSync, mkdirSync, renameSync, rmSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 
-import { redact } from '@dsh-ssh/core'
+import { redact } from '@rs-dsh/core'
 
 const MAX_BYTES = 1024 * 1024
 

@@ -1,19 +1,19 @@
 /**
  * Build the Windows installer (NSIS, per user, unsigned).
  *
- *   pnpm --filter dsh-ssh-desktop run package
+ *   pnpm --filter rs-dsh run package
  *
  * Steps:
  *  1. Make sure the server plugin tarball for the current dsh-desktop-link
  *     version exists in dist/ (packs it if not): the installer ships it, and
  *     "安装与升级" uploads it to servers.
  *  2. Stage the app in packages/desktop/.stage: src/, assets/, a package.json
- *     plus @dsh-ssh/core and its runtime dependencies copied into node_modules
+ *     plus @rs-dsh/core and its runtime dependencies copied into node_modules
  *     as plain files. electron-builder never walks pnpm's symlinked store.
  *  3. Run electron-builder on the stage, with the Electron already installed
  *     here (no second download of the runtime).
  *
- * Output: dist/installer/DSH-SSH-Desktop-Setup-<version>.exe
+ * Output: dist/installer/RS-DSH-Setup-<version>.exe
  *
  * electron-builder downloads its NSIS and resource-editing tools once, into
  * ELECTRON_BUILDER_CACHE (default: .cache/electron-builder in this repo, so a
@@ -69,7 +69,7 @@ mkdirSync(stage, { recursive: true })
 cpSync(join(desktop, 'src'), join(stage, 'src'), { recursive: true })
 mkdirSync(join(stage, 'assets'))
 for (const file of ['icon.ico', 'icon.png', 'icon-256.png', 'installer.nsh']) cpSync(join(desktop, 'assets', file), join(stage, 'assets', file))
-const coreTarget = join(stage, 'node_modules', '@dsh-ssh', 'core')
+const coreTarget = join(stage, 'node_modules', '@rs-dsh', 'core')
 mkdirSync(coreTarget, { recursive: true })
 cpSync(join(core, 'lib'), join(coreTarget, 'lib'), { recursive: true })
 cpSync(join(core, 'package.json'), join(coreTarget, 'package.json'))
@@ -77,14 +77,14 @@ const runtimeDependencies = copyProductionDependencies(core, coreTarget)
 console.log(`staged runtime dependencies: ${runtimeDependencies.join(', ')}`)
 writeFileSync(join(stage, 'package.json'), `${JSON.stringify({
   name: manifest.name,
-  productName: 'DSH SSH Desktop',
+  productName: 'RS-DSH',
   version: manifest.version,
   description: manifest.description,
   type: 'module',
   main: manifest.main,
   license: manifest.license,
-  author: 'DSH SSH Desktop',
-  dependencies: { '@dsh-ssh/core': readJson(join(core, 'package.json')).version },
+  author: 'cy2409z',
+  dependencies: { '@rs-dsh/core': readJson(join(core, 'package.json')).version },
   // A plain folder, not a pnpm project: electron-builder must read its
   // node_modules as they lie, not ask a package manager (pnpm's `list` fails
   // on the stage, and the Node used here ships no npm).
@@ -100,10 +100,10 @@ const result = await build({
   targets: Platform.WINDOWS.createTarget(['nsis'], 1 /* x64 */),
   projectDir: stage,
   config: {
-    appId: 'dsh-ssh-desktop',
-    productName: 'DSH SSH Desktop',
-    executableName: 'DSH SSH Desktop',
-    copyright: 'DSH SSH Desktop',
+    appId: 'com.cy2409z.rsdsh',
+    productName: 'RS-DSH',
+    executableName: 'RS-DSH',
+    copyright: 'Copyright © 2026 yybai25, cy2409z',
     electronVersion,
     electronDist: realpathSync(join(electronPackage, 'dist')),
     directories: { output: join(dist, 'installer'), buildResources: 'assets' },
@@ -124,7 +124,7 @@ const result = await build({
     publish: null,
     win: {
       icon: 'assets/icon.ico',
-      artifactName: 'DSH-SSH-Desktop-Setup-${version}.${ext}',
+      artifactName: 'RS-DSH-Setup-${version}.${ext}',
     },
     nsis: {
       oneClick: false,
@@ -132,7 +132,7 @@ const result = await build({
       allowToChangeInstallationDirectory: true,
       createDesktopShortcut: true,
       createStartMenuShortcut: true,
-      shortcutName: 'DSH SSH Desktop',
+      shortcutName: 'RS-DSH',
       installerIcon: 'assets/icon.ico',
       uninstallerIcon: 'assets/icon.ico',
       // Names the updater folder after the product (see the file).

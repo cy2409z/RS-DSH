@@ -1,11 +1,11 @@
 /**
- * @dsh-ssh/core — the connection engine behind dsh-ssh-desktop.
+ * @rs-dsh/core — the connection engine behind RS-DSH.
  *
  * Pure Node: no Electron. Two transports reach the server — the system `ssh`
  * client with the user's own `~/.ssh/config`, and a direct `ssh2` connection
  * for username + password logins. The rest is the same either way.
  *
- * @module @dsh-ssh/core
+ * @module @rs-dsh/core
  */
 
 export { createStore, defaults, newId, normalize, validate, STORE_FILE } from './config.js'

@@ -1,20 +1,20 @@
 /**
  * Installing or upgrading DSH and the server plugin on a connection's server
- * (M4). The scripts and the planning live in @dsh-ssh/core/install; this runs
+ * (M4). The scripts and the planning live in @rs-dsh/core/install; this runs
  * them over a transport of its own and remembers, per connection, the plan the
  * user was shown — `run` executes exactly that plan, never a fresh one the
  * user has not seen.
  *
  * Free of Electron, so it can be tested with a fake transport.
  *
- * @module dsh-ssh-desktop/installer
+ * @module rs-dsh/installer
  */
 
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-import { SystemSshTransport, inspectCommand, parseInspection, planInstall, pluginUploadInput, stepScript } from '@dsh-ssh/core'
+import { SystemSshTransport, inspectCommand, parseInspection, planInstall, pluginUploadInput, stepScript } from '@rs-dsh/core'
 
 const here = dirname(fileURLToPath(import.meta.url))
 

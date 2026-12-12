@@ -9,7 +9,7 @@ rem A copy made by you, outside the labelled tree, runs at your normal level
 rem with the sandbox on. Run this by double-clicking it in Explorer.
 setlocal
 set "SRC=%~dp0packages\desktop\node_modules\electron\dist"
-set "DST=%LOCALAPPDATA%\dsh-ssh-desktop-dev\electron"
+set "DST=%LOCALAPPDATA%\rs-dsh-dev\electron"
 
 if not exist "%SRC%\electron.exe" (
   echo Electron is not installed in the project: %SRC%

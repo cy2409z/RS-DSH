@@ -11,12 +11,12 @@
  * Free of Electron: the app wires `resume()` to `powerMonitor`, and tests drive
  * the manager with fake sessions and fake timers.
  *
- * @module dsh-ssh-desktop/connections
+ * @module rs-dsh/connections
  */
 
 import { EventEmitter } from 'node:events'
 
-import { RemoteSession, normalize } from '@dsh-ssh/core'
+import { RemoteSession, normalize } from '@rs-dsh/core'
 
 import { backoffMs } from './policy.js'
 
@@ -46,7 +46,7 @@ const TOKEN_IN_TEXT = /[?&]token=([^&\s]+)/
  * The launch-token *value*, however the user pasted it.
  *
  * The field asks for the value alone, and that is what the vault must hold: the
- * session builds `?token=<value>` itself (see @dsh-ssh/core session), so a
+ * session builds `?token=<value>` itself (see @rs-dsh/core session), so a
  * stored `?token=abc` would be sent as `?token=%3Ftoken%3Dabc` and come back a
  * 401 that looks like a wrong token. A whole launch line
  * (`dsh web: http://127.0.0.1:3080/?token=abc`) is what people copy out of the
@@ -72,7 +72,7 @@ function attachTokenValue(raw) {
 
 /**
  * @typedef {object} Entry
- * @property {import('@dsh-ssh/core').RemoteSession} session
+ * @property {import('@rs-dsh/core').RemoteSession} session
  * @property {boolean} wanted
  * @property {number} attempt  retries since the last successful connect.
  * @property {ReturnType<typeof setTimeout> | undefined} timer
@@ -185,7 +185,7 @@ export class ConnectionManager extends EventEmitter {
   /**
    * The lowest port from 3080 no stored connection uses, locally or remotely.
    * Remote and local stay equal by default: the harness cookie is bound to
-   * the authority its launch URL names (see @dsh-ssh/core session).
+   * the authority its launch URL names (see @rs-dsh/core session).
    */
   freePort() {
     const used = new Set(this.configs.flatMap((c) => [c.localPort, c.remotePort]))

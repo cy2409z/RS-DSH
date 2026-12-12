@@ -15,7 +15,7 @@
  * dsh-go client uses). Nothing here writes the key anywhere — the desktop owns
  * that store.
  *
- * @module @dsh-ssh/core/ssh2-transport
+ * @module @rs-dsh/core/ssh2-transport
  */
 
 import { createHash } from 'node:crypto'

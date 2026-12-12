@@ -7,7 +7,7 @@
  * persisted: the ring exists so the UI can explain a failure without the user
  * opening a terminal, and it is redacted on the way in (see `redact`).
  *
- * @module @dsh-ssh/core/log
+ * @module @rs-dsh/core/log
  */
 
 /** Maximum retained lines. The UI shows a tail; older lines are dropped. */

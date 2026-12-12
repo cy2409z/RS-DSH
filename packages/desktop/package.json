@@ -1,8 +1,8 @@
 {
-  "name": "dsh-ssh-desktop",
-  "version": "0.1.0",
+  "name": "rs-dsh",
+  "version": "0.2.0",
   "private": true,
-  "description": "A thin Windows desktop shell for a DSH that runs on a server over system ssh.",
+  "description": "RS-DSH: a Windows desktop shell for a DeepSeek Harness running on a remote server over system ssh.",
   "type": "module",
   "main": "src/main/index.js",
   "scripts": {
@@ -12,7 +12,7 @@
     "package": "node scripts/package.mjs"
   },
   "dependencies": {
-    "@dsh-ssh/core": "workspace:*"
+    "@rs-dsh/core": "workspace:*"
   },
   "license": "MIT",
   "devDependencies": {

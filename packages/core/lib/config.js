@@ -10,7 +10,7 @@
  * `app.getPath('userData')`), so this module has no opinion about where it runs
  * and tests never touch a real profile.
  *
- * @module @dsh-ssh/core/config
+ * @module @rs-dsh/core/config
  */
 
 import { randomBytes } from 'node:crypto'

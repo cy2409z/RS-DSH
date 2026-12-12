@@ -8,7 +8,7 @@
  * plugin (404, or the web app answering in its place), a harness this app run
  * did not start (its secret is unknown, so 404 too), an older or newer plugin.
  *
- * @module @dsh-ssh/core/link-client
+ * @module @rs-dsh/core/link-client
  */
 
 import { request } from 'node:http'

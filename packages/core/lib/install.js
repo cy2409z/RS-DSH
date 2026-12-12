@@ -20,7 +20,7 @@
  * whichever the server reaches faster; the Node archive is checked against
  * the release's SHASUMS256.txt before it is unpacked.
  *
- * @module @dsh-ssh/core/install
+ * @module @rs-dsh/core/install
  */
 
 import { shq } from './remote.js'

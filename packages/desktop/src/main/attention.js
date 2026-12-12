@@ -2,7 +2,7 @@
  * Getting the user's attention: system notifications and the taskbar badge.
  *
  * Two sources feed it:
- *  - finished tasks from the server plugin's feed (see @dsh-ssh/core session
+ *  - finished tasks from the server plugin's feed (see @rs-dsh/core session
  *    `task` events), which notify only when the user is not already looking
  *    at that connection, and count as unseen until the window is focused;
  *  - the page bridge (`notify`, `setBadge`), for remote plugins.
@@ -11,7 +11,7 @@
  * the count is drawn as a taskbar overlay icon: a red disc with a digit, or
  * "+" past nine. The window also flashes its taskbar button until focused.
  *
- * @module dsh-ssh-desktop/attention
+ * @module rs-dsh/attention
  */
 
 import { existsSync } from 'node:fs'

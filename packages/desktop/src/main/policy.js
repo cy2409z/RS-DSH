@@ -7,10 +7,10 @@
  * backoff) live here, free of Electron, so they are unit-tested directly
  * rather than trusted.
  *
- * @module dsh-ssh-desktop/policy
+ * @module rs-dsh/policy
  */
 
-/** Connection ids are `[A-Za-z0-9_-]{1,64}` (see @dsh-ssh/core/config). */
+/** Connection ids are `[A-Za-z0-9_-]{1,64}` (see @rs-dsh/core/config). */
 const ID_PATTERN = /^[A-Za-z0-9_-]{1,64}$/
 
 /**
@@ -121,7 +121,7 @@ export function backoffMs(attempt) {
  * 401 recovery for the remote window, as a state machine.
  *
  * The harness authenticates the window with a `Max-Age` cookie minted by the
- * launch token (see @dsh-ssh/core/remote). The window therefore loads the clean
+ * launch token (see @rs-dsh/core/remote). The window therefore loads the clean
  * root first — the persistent partition usually still holds a valid cookie —
  * and escalates only on a 401:
  *

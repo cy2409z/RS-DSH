@@ -1,5 +1,5 @@
 /**
- * dsh-ssh-desktop main process.
+ * RS-DSH main process.
  *
  * One window, three layers, each its own web contents:
  *
@@ -14,10 +14,10 @@
  *
  * Nothing here runs DSH: the harness lives on the server.
  *
- * @module dsh-ssh-desktop/main
+ * @module rs-dsh/main
  */
 
-import { cpSync, existsSync, renameSync } from 'node:fs'
+import { existsSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 
@@ -27,7 +27,7 @@ import {
   BrowserWindow, Menu, Tray, WebContentsView, app, dialog, session as electronSession, ipcMain, nativeImage, nativeTheme, powerMonitor, shell,
 } from 'electron'
 
-import { RemoteSession, createStore, describeDestination, redact, resolveSshTarget } from '@dsh-ssh/core'
+import { RemoteSession, createStore, describeDestination, redact, resolveSshTarget } from '@rs-dsh/core'
 
 import { Attention } from './attention.js'
 import { ConnectionManager } from './connections.js'
@@ -50,30 +50,7 @@ const MANAGER_PRELOAD = join(here, '..', 'preload', 'connection.cjs')
 const APP_ICON = join(here, '..', '..', 'assets', 'icon.ico')
 
 /** The app's data directory name under %APPDATA%. */
-const DATA_DIR_NAME = 'DSH SSH Desktop'
-/** What builds up to 0.1.0 called it. */
-const LEGACY_DATA_DIR_NAME = 'dsh-ssh-desktop'
-
-/**
- * Carry the saved connections, login cookies and logs over from the old data
- * directory, once: moved when possible, copied when something still holds a
- * file in it (the old version running). Nothing happens when the new one
- * already exists.
- * @param {string} legacy
- * @param {string} target
- */
-function adoptLegacyDataDir(legacy, target) {
-  if (!existsSync(legacy) || existsSync(target)) return
-  try {
-    renameSync(legacy, target)
-  } catch {
-    try {
-      cpSync(legacy, target, { recursive: true })
-    } catch (error) {
-      process.stderr.write(`warning: could not move ${legacy} to ${target}: ${String(error)}\n`)
-    }
-  }
-}
+const DATA_DIR_NAME = 'RS-DSH'
 
 // ----------------------------------------------------------- test seams (dev only)
 
@@ -89,13 +66,11 @@ function adoptLegacyDataDir(legacy, target) {
 const dev = !app.isPackaged
 const smoke = dev && process.env.DSH_SSH_DESKTOP_SMOKE === '1'
 // One data directory for every build, named after the product like every
-// folder the app owns: %APPDATA%\DSH SSH Desktop.
+// folder the app owns: %APPDATA%\RS-DSH.
 if (dev && process.env.DSH_SSH_DESKTOP_USER_DATA) {
   app.setPath('userData', resolve(process.env.DSH_SSH_DESKTOP_USER_DATA))
 } else {
-  const dataDir = join(app.getPath('appData'), DATA_DIR_NAME)
-  adoptLegacyDataDir(join(app.getPath('appData'), LEGACY_DATA_DIR_NAME), dataDir)
-  app.setPath('userData', dataDir)
+  app.setPath('userData', join(app.getPath('appData'), DATA_DIR_NAME))
 }
 const capturePath = smoke ? process.env.DSH_SSH_DESKTOP_CAPTURE : undefined
 const fileLog = new FileLog(join(app.getPath('userData'), 'logs'))
@@ -206,7 +181,7 @@ let managerView
 let managerOpen = false
 
 async function start() {
-  fileLog.write('app', `start: dsh-ssh-desktop ${app.getVersion()}${dev ? ' (development)' : ''} · Electron ${process.versions.electron} · ${process.platform} ${process.getSystemVersion()}`)
+  fileLog.write('app', `start: rs-dsh ${app.getVersion()}${dev ? ' (development)' : ''} · Electron ${process.versions.electron} · ${process.platform} ${process.getSystemVersion()}`)
   const store = createStore({ dir: app.getPath('userData') })
   const vault = new SecretVault(app.getPath('userData'))
   hostKeyFeedback = new HostKeyFeedback(() => { pushState() })
@@ -315,14 +290,14 @@ async function start() {
  */
 function registerNotificationIdentity() {
   if (process.platform !== 'win32') return
-  const id = dev ? 'dsh-ssh-desktop.dev' : 'dsh-ssh-desktop'
+  const id = dev ? 'com.cy2409z.rsdsh.dev' : 'com.cy2409z.rsdsh'
   app.setAppUserModelId(id)
   if (!dev || smoke) return
-  const link = join(app.getPath('appData'), 'Microsoft', 'Windows', 'Start Menu', 'Programs', 'DSH SSH Desktop (dev).lnk')
+  const link = join(app.getPath('appData'), 'Microsoft', 'Windows', 'Start Menu', 'Programs', 'RS-DSH (dev).lnk')
   const options = {
     target: process.execPath,
     args: `"${app.getAppPath()}"`,
-    description: 'dsh-ssh-desktop (development build)',
+    description: 'RS-DSH (development build)',
     icon: existsSync(APP_ICON) ? APP_ICON : process.execPath,
     iconIndex: 0,
     appUserModelId: id,
@@ -461,7 +436,7 @@ function createMainWindow() {
       trayHintShown = true
       tray.displayBalloon({
         iconType: 'info',
-        title: 'DSH SSH Desktop 仍在运行',
+        title: 'RS-DSH 仍在运行',
         content: '已收起到托盘，连接和任务通知照常。要退出，请在托盘图标的右键菜单里选「退出」。',
       })
     }
@@ -498,10 +473,10 @@ let trayHintShown = false
 /** The notification-area icon: bring the window back, or quit for real. */
 function createTray() {
   tray = new Tray(nativeImage.createFromPath(APP_ICON))
-  tray.setToolTip('DSH SSH Desktop')
+  tray.setToolTip('RS-DSH')
   tray.on('click', () => { focusMainWindow() })
   tray.setContextMenu(Menu.buildFromTemplate([
-    { label: '显示 DSH SSH Desktop', click: () => { focusMainWindow() } },
+    { label: '显示 RS-DSH', click: () => { focusMainWindow() } },
     { label: messages().connections, click: () => { openManager() } },
     { type: 'separator' },
     { label: messages().exit, click: () => { app.quit() } },
@@ -514,7 +489,7 @@ function createTray() {
  * @param {number} count
  */
 function updateTray(count) {
-  tray?.setToolTip(count === 0 ? 'DSH SSH Desktop' : `DSH SSH Desktop · ${String(count)} 条未读`)
+  tray?.setToolTip(count === 0 ? 'RS-DSH' : `RS-DSH · ${String(count)} 条未读`)
 }
 
 /** Keep the manager dialog above every remote view. */
@@ -653,7 +628,7 @@ function showHostKeyResult(id, kind, text) {
 
 function showAbout() {
   const m = messages()
-  const detail = `dsh-ssh-desktop ${app.getVersion()}\nElectron ${process.versions.electron} · Chromium ${process.versions.chrome}`
+  const detail = `rs-dsh ${app.getVersion()}\nElectron ${process.versions.electron} · Chromium ${process.versions.chrome}`
   const options = { type: 'none', title: m.about, message: 'DSH 连接', detail, buttons: ['OK'], noLink: true }
   void (mainWindow === undefined ? dialog.showMessageBox(options) : dialog.showMessageBox(mainWindow, options))
 }
@@ -691,7 +666,7 @@ function testNotification(id) {
     void (mainWindow === undefined ? dialog.showMessageBox(options) : dialog.showMessageBox(mainWindow, options))
   }
   const outcome = attention.test(id, name, (reason) => {
-    explain(`Windows 拒绝了通知：${reason}\n请在「设置 → 系统 → 通知」里确认通知已打开、没有开启勿扰，并允许「DSH SSH Desktop (dev)」发送通知。`)
+    explain(`Windows 拒绝了通知：${reason}\n请在「设置 → 系统 → 通知」里确认通知已打开、没有开启勿扰，并允许「RS-DSH (dev)」发送通知。`)
   })
   if (outcome === 'unsupported') explain('这台电脑不支持系统通知。')
 }
@@ -699,20 +674,20 @@ function testNotification(id) {
 /**
  * Write everything useful for a bug report to one text file the user picks.
  * Tokens and the link secret never reach it: logs are redacted as they are
- * recorded (@dsh-ssh/core log), snapshots carry neither, and the whole text is
+ * recorded (@rs-dsh/core log), snapshots carry neither, and the whole text is
  * redacted once more on the way out.
  */
 async function exportDiagnostics() {
   const stamp = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19)
   const options = {
     title: '导出诊断信息',
-    defaultPath: join(app.getPath('downloads'), `dsh-ssh-desktop-diagnostics-${stamp}.txt`),
+    defaultPath: join(app.getPath('downloads'), `rs-dsh-diagnostics-${stamp}.txt`),
     filters: [{ name: '文本文件', extensions: ['txt'] }],
   }
   const choice = mainWindow === undefined ? await dialog.showSaveDialog(options) : await dialog.showSaveDialog(mainWindow, options)
   if (choice.canceled || choice.filePath === undefined) return { saved: false }
   const lines = [
-    `dsh-ssh-desktop ${app.getVersion()} · Electron ${process.versions.electron} · Chromium ${process.versions.chrome} · Node ${process.versions.node}`,
+    `rs-dsh ${app.getVersion()} · Electron ${process.versions.electron} · Chromium ${process.versions.chrome} · Node ${process.versions.node}`,
     `${process.platform} ${process.arch} ${process.getSystemVersion()} · sandbox ${sandboxDisabled ? 'OFF' : 'on'} · exported ${new Date().toISOString()}`,
     '',
   ]

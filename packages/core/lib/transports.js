@@ -15,7 +15,7 @@
  *   forward: { localPort, active, total } | null
  *   dispose(): void
  *
- * @module @dsh-ssh/core/transports
+ * @module @rs-dsh/core/transports
  */
 
 import { spawn } from 'node:child_process'

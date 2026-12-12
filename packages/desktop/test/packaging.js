@@ -72,7 +72,7 @@ try {
 
   check('the real core and ssh2 load in a separate process outside the repository without pnpm links', () => {
     const core = resolve(here, '..', '..', 'core')
-    const target = join(scratch, 'isolated-app', 'node_modules', '@dsh-ssh', 'core')
+    const target = join(scratch, 'isolated-app', 'node_modules', '@rs-dsh', 'core')
     mkdirSync(target, { recursive: true })
     cpSync(join(core, 'lib'), join(target, 'lib'), { recursive: true })
     cpSync(join(core, 'package.json'), join(target, 'package.json'))
@@ -89,8 +89,8 @@ try {
       import { createRequire } from 'node:module'
       import { dirname, relative, isAbsolute } from 'node:path'
       import { fileURLToPath } from 'node:url'
-      import { RemoteSession, PasswordTransport } from '@dsh-ssh/core'
-      const coreRequire = createRequire(import.meta.resolve('@dsh-ssh/core'))
+      import { RemoteSession, PasswordTransport } from '@rs-dsh/core'
+      const coreRequire = createRequire(import.meta.resolve('@rs-dsh/core'))
       const resolved = coreRequire.resolve('ssh2')
       const local = relative(dirname(fileURLToPath(import.meta.url)), resolved)
       assert.ok(!local.startsWith('..') && !isAbsolute(local), resolved)

@@ -16,7 +16,7 @@
  * connection then reports that a password or token is needed instead of
  * crashing.
  *
- * @module dsh-ssh-desktop/secrets
+ * @module rs-dsh/secrets
  */
 
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs'

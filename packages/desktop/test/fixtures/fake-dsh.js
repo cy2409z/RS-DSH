@@ -1,7 +1,7 @@
 /**
  * A fake transport plus a fake `dsh web`, for the smoke test.
  *
- * The transport answers the commands @dsh-ssh/core issues as if a server were
+ * The transport answers the commands @rs-dsh/core issues as if a server were
  * there; its "forward" is a local HTTP server that authenticates the way the
  * real harness does (upstream browser-auth.ts): `GET /?token=<t>` answers 303
  * to `./` and sets a `Max-Age` cookie, a request carrying that cookie gets the

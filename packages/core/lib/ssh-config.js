@@ -9,7 +9,7 @@
  * Only the fields the UI shows are kept. Identity files are not: their paths
  * are the user's own business, and key material is never read at all.
  *
- * @module @dsh-ssh/core/ssh-config
+ * @module @rs-dsh/core/ssh-config
  */
 
 import { spawn } from 'node:child_process'
